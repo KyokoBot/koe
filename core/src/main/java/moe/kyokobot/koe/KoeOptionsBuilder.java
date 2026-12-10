@@ -186,7 +186,7 @@ public class KoeOptionsBuilder {
 
     /**
      * Sets whether to enable port :80 -> :443 override for voice server endpoint passed in {@link VoiceServerInfo}
-     * Defaults to true.
+     * Defaults to false.
      */
     public KoeOptionsBuilder setEnableWSSPortOverride(boolean enableWSSPortOverride) {
         this.enableWSSPortOverride = enableWSSPortOverride;

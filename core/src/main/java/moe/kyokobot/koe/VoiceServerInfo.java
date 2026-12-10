@@ -19,7 +19,7 @@ public class VoiceServerInfo {
 
     /**
      * @param sessionId Session ID from VOICE_STATE_UPDATE payload.
-     * @param endpoint  Voice server endpoint from VOICE_SERVER_UPDATE event (passed as-is in form of "hostname" or "hostname:port").
+     * @param endpoint  Voice server endpoint from VOICE_SERVER_UPDATE event (passed as-is in form of "hostname", "hostname:port" or "hostname:port/path").
      * @param token     The authentication token from VOICE_SERVER_UPDATE payload.
      * @see #builder() Recommended way to create an instance of this class.
      */
@@ -73,7 +73,7 @@ public class VoiceServerInfo {
 
         /**
          * @param endpoint Voice server endpoint from VOICE_SERVER_UPDATE event (passed as-is in form
-         *                 of "hostname" or "hostname:port").
+         *                 of "hostname", "hostname:port" or "hostname:port/path").
          */
         public Builder setEndpoint(String endpoint) {
             this.endpoint = endpoint;

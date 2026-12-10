@@ -31,6 +31,13 @@ class GatewayEndpointTest {
             "wss://c-fra11-1a2b3c4d.discord.media:80, true, wss://c-fra11-1a2b3c4d.discord.media/?v=8",
             "c-fra11-1a2b3c4d.discord.media:8080, true, wss://c-fra11-1a2b3c4d.discord.media:8080/?v=8",
             "[2001:db8::1]:443, false, wss://[2001:db8::1]:443/?v=8",
+            // newer voice servers send a path, which must be kept without a trailing slash
+            "eeu.discord.media:443/1457095596061098167, false, wss://eeu.discord.media:443/1457095596061098167?v=8",
+            "wss://eeu.discord.media:443/1457095596061098167, false, wss://eeu.discord.media:443/1457095596061098167?v=8",
+            "eeu.discord.media/1457095596061098167, false, wss://eeu.discord.media/1457095596061098167?v=8",
+            "eeu.discord.media:80/1457095596061098167, true, wss://eeu.discord.media/1457095596061098167?v=8",
+            "eeu.discord.media:80/1457095596061098167, false, wss://eeu.discord.media:80/1457095596061098167?v=8",
+            "eeu.discord.media:443/1457095596061098167/, false, wss://eeu.discord.media:443/1457095596061098167/?v=8",
     })
     void endpointIsTurnedIntoWebSocketUri(String endpoint, boolean portOverride, String expected) {
         assertEquals(expected, gateway(endpoint, portOverride, true).websocketURI.toString());

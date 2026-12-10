@@ -84,17 +84,12 @@ public abstract class AbstractMediaGatewayConnection implements MediaGatewayConn
                                           @NotNull VoiceServerInfo voiceServerInfo,
                                           int version) {
         try {
-            var endpoint = stripScheme(voiceServerInfo.getEndpoint());
-
-            if (connection.getOptions().isEnableWSSPortOverride()) {
-                endpoint = stripPort80(endpoint);
-            }
-
             this.connection = Objects.requireNonNull(connection);
             this.voiceServerInfo = Objects.requireNonNull(voiceServerInfo);
             this.version = version;
 
-            this.websocketURI = new URI(String.format("wss://%s/?v=%d", endpoint, version));
+            this.websocketURI = buildWebsocketURI(voiceServerInfo.getEndpoint(), version,
+                    connection.getOptions().isEnableWSSPortOverride());
             this.bootstrap = NettyBootstrapFactory.socket(connection.getOptions())
                     .handler(new WebSocketInitializer());
 
@@ -656,6 +651,23 @@ public abstract class AbstractMediaGatewayConnection implements MediaGatewayConn
             pipeline.addLast("aggregator", new HttpObjectAggregator(65536));
             pipeline.addLast("handler", new WebSocketClientHandler());
         }
+    }
+
+    /**
+     * Builds the gateway URI from an endpoint in form of "host", "host:port" or "host:port/path".
+     */
+    protected static URI buildWebsocketURI(String endpoint, int version, boolean portOverride) throws URISyntaxException {
+        endpoint = stripScheme(endpoint);
+
+        var pathStart = endpoint.indexOf('/');
+        var host = pathStart == -1 ? endpoint : endpoint.substring(0, pathStart);
+        var path = pathStart == -1 ? "/" : endpoint.substring(pathStart);
+
+        if (portOverride) {
+            host = stripPort80(host);
+        }
+
+        return new URI(String.format("wss://%s%s?v=%d", host, path, version));
     }
 
     /**
